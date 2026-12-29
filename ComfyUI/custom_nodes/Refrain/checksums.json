@@ -1,0 +1,6 @@
+{
+  "text_encoders/qwen_3_06b_base.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+  "vae/qwen_image_vae.safetensors": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+  "refrain/Refrain-BF16.safetensors": "d115b214531b3ddcf1c0ec8c31f2f424d3a610cb68bd74605aa1d552a801f5a6",
+  "refrain/Refrain-FP8.safetensors": "83775983aff3597382692058043f77f82ca89cbff3dbcaa7c4157e28ae25ec57"
+}
