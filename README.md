@@ -41,7 +41,7 @@
 
 </details>
 
-[Install](#install) · [Studio](#studio) · [Compare](#compare-passes) · [Memory](#engines-and-memory) · [Model card](https://huggingface.co/0ppxnhximxr/Refrain)
+[Install](#install) · [Studio](#studio) · [Compare](#compare-passes) · [Benchmarks](#benchmarks) · [Memory](#engines-and-memory) · [Model card](https://huggingface.co/0ppxnhximxr/Refrain)
 
 ## Install
 
@@ -137,7 +137,38 @@ In **Refrain · Loop Monitor**, switch **Capture** from **Off** to **Every block
 
 Each call runs a full transformer block. **Main** repeats individual blocks throughout the model. With **Two characters** on, **Duo** repeats the middle twelve as a group. [See the two routes](https://huggingface.co/0ppxnhximxr/Refrain#how-the-passes-work).
 
-In BF16, all three settings passed the [pair test](https://huggingface.co/0ppxnhximxr/Refrain#evaluation) in 16 of 16 scenes. It accepts either left-to-right order, so check placement by eye.
+## Benchmarks
+
+**Try one pass for quick iterations.** It had the lowest median time across 264 cases on a GH200. With free placement, both characters matched in 74 of 80 scenes. Studio opens at two passes.
+
+| BF16 setup | Time ↓ | Peak VRAM ↓ | Both IDs ↑ | Outfit F1 ↑ | Style ↑ |
+|---|---:|---:|---:|---:|---:|
+| Anima Base v1.0 + v3 | 4.30 s | **12.86 GiB** | 62/80 | 0.698 | 0.412 |
+| Anima-2.9B + v3 | 5.84 s | 17.33 GiB | 64/80 | 0.703 | 0.388 |
+| Refrain · 1 pass | **4.00 s** | 16.66 GiB | **74/80** | **0.754** | **0.485** |
+| Refrain · 2 passes | 5.60 s | 20.33 GiB | 71/80 | 0.729 | 0.478 |
+| Refrain · 3 passes | 7.17 s | 24.00 GiB | 70/80 | 0.739 | 0.482 |
+
+Anima Base with SnapRef v3 used the least memory and had the highest scene-cue score (95.6% vs. 93.7% for one pass). **Both IDs** counts scenes where CCIP identified both requested characters among 20 candidates, in either order. Outfit F1 measures clothing tag overlap in 40 cases. Style measures CSD cosine similarity in 32 cases. [Scoring method and limitations](https://huggingface.co/0ppxnhximxr/Refrain#evaluation).
+
+**For two people side by side**, turn on [Two characters](#two-characters-and-a-shared-style), choose **First on left** or **First on right**, and use **Middle blocks** with the divider at **0.50**. At two passes, both identities and their requested sides matched in **78/80** scenes. Adding a shared style image gave **17/20** in a separate set.
+
+<details>
+<summary>GH200 setup and repeated runs</summary>
+
+The table shows median workflow time per image and peak PyTorch allocation across a mix of references and resolutions. Peaks include cached data and can exceed what a single scene needs. We used one GH200, PyTorch 2.11.0, CUDA 13.0, batch 1, about 1 MP, Euler / simple, 28 steps and CFG 4.5. Refrain used BF16, Auto and Standard memory. We excluded warm-up and included decoding and PNG saving.
+
+**Changing only the seed** lets ComfyUI reuse the prompt and reference inputs. These are medians of three new seeds after one setup image per scene. Each column represents one fixed scene.
+
+| BF16 setup | Text only | One character | Two characters |
+|---|---:|---:|---:|
+| Anima Base v1.0 + v3 | 2.67 s | 3.72 s | 4.01 s |
+| Anima-2.9B + v3 | 3.73 s | 5.01 s | 5.35 s |
+| Refrain · 1 pass | 2.71 s | 3.27 s | 3.61 s |
+| Refrain · 2 passes | 3.90 s | 4.81 s | 5.09 s |
+| Refrain · 3 passes | 5.09 s | 6.36 s | 6.58 s |
+
+</details>
 
 ## Engines and memory
 
