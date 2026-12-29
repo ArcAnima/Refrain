@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/0ppxnhximxr/Refrain#choose-your-weights"><img src="https://img.shields.io/badge/HF-Model_weights-e9c046?style=flat-square&amp;logo=huggingface&amp;logoColor=ffcc4d" height="23" alt="Model weights · BF16 and FP8"></a>&nbsp;<a href="https://github.com/ArcAnima/Refrain"><img src="https://img.shields.io/badge/GitHub-Nodes-24292f?style=flat-square&amp;logo=github&amp;logoColor=white" height="23" alt="Refrain on GitHub"></a>
-  <a href="https://civitai.com/models/3097695/refrain?modelVersionId=3537927"><img src="https://img.shields.io/badge/Civitai-Refrain-1769ff?style=flat-square" height="23" alt="Refrain on Civitai"></a>&nbsp;<a href="https://ko-fi.com/luis3207"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=flat-square&amp;logo=kofi&amp;logoColor=white" height="23" alt="Support SnapRef on Ko-fi"></a>
+  <a href="https://civitai.com/models/3097695/refrain?modelVersionId=3537927"><img src="https://img.shields.io/badge/Civitai-Refrain-1769ff?style=flat-square" height="23" alt="Refrain on Civitai"></a>&nbsp;<a href="https://ko-fi.com/luis3207"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=flat-square&amp;logo=kofi&amp;logoColor=white" height="23" alt="Support SnapRef on Ko-fi"></a>&nbsp;<a href="https://discord.gg/9JfBRpAmPZ"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white" height="23" alt="Join the SnapRef Discord"></a>
 </p>
 
 <p align="center">
